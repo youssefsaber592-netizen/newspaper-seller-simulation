@@ -2,7 +2,14 @@
 
 Monte Carlo simulation of the **Newspaper Seller (newsvendor) problem**, solved three ways: a C++ program, an Excel model with live formulas, and an interactive web dashboard. Final lab project for *Modeling & Simulation* (3rd level).
 
-![Dashboard](assets/dashboard.png)
+## Files
+
+| File | Description |
+|---|---|
+| [`newspaper.cpp`](newspaper.cpp) | C++ Monte Carlo simulation |
+| [`Newspaper_Seller.xlsx`](Newspaper_Seller.xlsx) | Excel model with live formulas and a dashboard |
+| [`Newspaper_Dashboard.html`](Newspaper_Dashboard.html) | Interactive dashboard (single file, no install) |
+| [`Newspaper_Seller_Report.docx`](Newspaper_Seller_Report.docx) | Full project report |
 
 ## The problem
 
@@ -22,7 +29,7 @@ Z(X, d) = P·min(X, d) + S·max(X − d, 0) − C·X
 
 Each day is Good (35%), Fair (45%) or Poor (20%), and each type has its own demand distribution.
 
-> **Assumption:** the assignment gives the day-type probabilities but not the demand probabilities per type. The classic textbook table is used (see `src/newspaper.cpp`, constant `PMF`). Change it there, or in the yellow cells of the Excel `Inputs` sheet, if your instructor provides another one.
+> **Assumption:** the assignment gives the day-type probabilities but not the demand probabilities per type. The classic textbook table is used (constant `PMF` in `newspaper.cpp`). Change it there, or in the yellow cells of the Excel `Inputs` sheet, if your instructor provides another one.
 
 ## Result
 
@@ -52,24 +59,20 @@ Each day is Good (35%), Fair (45%) or Poor (20%), and each type has its own dema
 4. Compute mean, standard deviation, 95% confidence interval, days with demand above X, and average unsold papers.
 5. Validate against the exact expected profit and pick the X with the highest mean.
 
-![Flowchart](assets/flowchart.png)
-
 ## Run it
 
 ### C++
 
 ```bash
-g++ -std=c++11 -O2 src/newspaper.cpp -o newspaper
+g++ -std=c++11 -O2 newspaper.cpp -o newspaper
 ./newspaper            # Windows: newspaper.exe
 ```
 
 Prints the cdf tables, a 20-day sample run, the comparison table and the decision, and writes `results.csv`. The random seed is fixed (`2026`), so results are reproducible. Works with g++, clang and Visual Studio (use Ctrl+F5 to keep the console open).
 
-![Console output](assets/console-output-2.png)
-
 ### Excel
 
-Open `excel/Newspaper_Seller.xlsx`. Yellow cells on the `Inputs` sheet are editable and everything else recalculates.
+Download `Newspaper_Seller.xlsx` and open it in Excel. Yellow cells on the `Inputs` sheet are editable and everything else recalculates.
 
 | Sheet | Purpose |
 |---|---|
@@ -80,17 +83,7 @@ Open `excel/Newspaper_Seller.xlsx`. Yellow cells on the `Inputs` sheet are edita
 
 ### Interactive dashboard
 
-Open `dashboard/index.html` in any browser (no install, no internet needed). Move the price sliders, click a bar to choose X, then simulate day by day or 1,000 days at once.
-
-## Repository structure
-
-```
-.
-├── src/         C++ simulation
-├── excel/       Excel model with live formulas
-├── dashboard/   Interactive HTML dashboard (single file)
-├── docs/        Project report and step-by-step documentation
-```
+GitHub shows `.html` files as source code, so **download `Newspaper_Dashboard.html` and open it in any browser** (no install, no internet needed). Move the price sliders, click a bar to choose X, then simulate day by day or 1,000 days at once.
 
 ## Team
 
