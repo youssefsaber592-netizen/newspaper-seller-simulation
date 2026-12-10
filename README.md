@@ -2,14 +2,18 @@
 
 Monte Carlo simulation of the **Newspaper Seller (newsvendor) problem**, solved three ways: a C++ program, an Excel model with live formulas, and an interactive web dashboard. Final lab project for *Modeling & Simulation* (3rd level).
 
+**[Open the live dashboard](https://youssefsaber592-netizen.github.io/newspaper-seller-simulation/Newspaper_Seller_Project%20%281%29/Newspaper_Dashboard.html)**
+
 ## Files
+
+All project files are in the [`Newspaper_Seller_Project (1)`](Newspaper_Seller_Project%20%281%29) folder.
 
 | File | Description |
 |---|---|
-| [`newspaper.cpp`](newspaper.cpp) | C++ Monte Carlo simulation |
-| [`Newspaper_Seller.xlsx`](Newspaper_Seller.xlsx) | Excel model with live formulas and a dashboard |
-| [`Newspaper_Dashboard.html`](Newspaper_Dashboard.html) | Interactive dashboard (single file, no install) |
-| [`Newspaper_Seller_Report.docx`](Newspaper_Seller_Report.docx) | Full project report |
+| [`newspaper.cpp`](Newspaper_Seller_Project%20%281%29/newspaper.cpp) | C++ Monte Carlo simulation |
+| [`Newspaper_Seller.xlsx`](Newspaper_Seller_Project%20%281%29/Newspaper_Seller.xlsx) | Excel model with live formulas and a dashboard |
+| [`Newspaper_Dashboard.html`](Newspaper_Seller_Project%20%281%29/Newspaper_Dashboard.html) | Interactive dashboard (single file, no install) |
+| [`Newspaper_Seller_Report.docx`](Newspaper_Seller_Project%20%281%29/Newspaper_Seller_Report.docx) | Full project report |
 
 ## The problem
 
@@ -64,6 +68,8 @@ Each day is Good (35%), Fair (45%) or Poor (20%), and each type has its own dema
 ### C++
 
 ```bash
+git clone https://github.com/youssefsaber592-netizen/newspaper-seller-simulation.git
+cd newspaper-seller-simulation/"Newspaper_Seller_Project (1)"
 g++ -std=c++11 -O2 newspaper.cpp -o newspaper
 ./newspaper            # Windows: newspaper.exe
 ```
@@ -83,7 +89,7 @@ Download `Newspaper_Seller.xlsx` and open it in Excel. Yellow cells on the `Inpu
 
 ### Interactive dashboard
 
-GitHub shows `.html` files as source code, so **download `Newspaper_Dashboard.html` and open it in any browser** (no install, no internet needed). Move the price sliders, click a bar to choose X, then simulate day by day or 1,000 days at once.
+Use the **live dashboard** link at the top, or download `Newspaper_Dashboard.html` and open it in any browser (no install, no internet needed). Move the price sliders, click a bar to choose X, then simulate day by day or 1,000 days at once.
 
 ## Team
 
